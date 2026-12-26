@@ -205,6 +205,12 @@ export const more = [
 
 export const interests = ["Vlogging", "Cricket and Sports", "Dance", "Music", "Video Games"];
 
+export const cricketFan = [
+  ["Favourite Player", "MS Dhoni"],
+  ["Country", "India"],
+  ["IPL Team", "Chennai Super Kings"],
+];
+
 // Official uploads by T-Series, played through YouTube's own player.
 export const songs = [
   ["Full Album", "kJy2M3bD4Dw"],

@@ -3,7 +3,7 @@
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import {
-  siteUrl, intro, links, job, agentic, projects, featured, studies, skills, evidence, education, certifications, more, interests,
+  siteUrl, intro, links, job, agentic, projects, featured, studies, skills, evidence, education, certifications, more, interests, cricketFan,
 } from "../src/content.js";
 import { tools, resources, prompts } from "../src/mcp-catalog.js";
 
@@ -42,7 +42,7 @@ const data = {
   profile: () => ({
     name: "Durga Sai Deepak Yelleti", summary: intro, role: job.title, company: job.company,
     education: education.map(([degree, where, note]) => ({ degree, where, note })),
-    certifications: certifications.map(([, n, by]) => `${n} (${by})`), leadership: more.map(([r, w]) => `${r}, ${w}`), interests, website: siteUrl,
+    certifications: certifications.map(([, n, by]) => `${n} (${by})`), leadership: more.map(([r, w]) => `${r}, ${w}`), interests, cricket: Object.fromEntries(cricketFan), website: siteUrl,
   }),
   experience: () => ({
     current: { title: job.title, company: job.company, dates: job.dates, note: job.note, built: named(job.built, "name", "about") },

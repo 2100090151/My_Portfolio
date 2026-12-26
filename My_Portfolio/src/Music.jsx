@@ -14,42 +14,61 @@ function player(text) {
   return sp ? { src: `https://open.spotify.com/embed/${sp[1]}/${sp[2]}`, title: "Your Song", short: true } : null;
 }
 
+const youtube = (id, title) => ({ title, id, src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1` });
+
 export default function Music() {
   const [now, setNow] = useState(null);
   const [text, setText] = useState("");
-  const [note, setNote] = useState("");
+  const [find, setFind] = useState({ kind: "idle" });
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
-    const found = player(text.trim());
-    if (found) { setNow(found); setNote("Playing your song here."); return; }
-    window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(text.trim())}`, "_blank", "noopener");
-    setNote("Search opened in a new tab. Paste a link here to play it on this page.");
+    const q = text.trim();
+    const link = player(q);
+    if (link) { setNow(link); setFind({ kind: "idle" }); return; }
+    setFind({ kind: "busy" });
+    try {
+      const res = await fetch(`/api/songs?q=${encodeURIComponent(q)}`);
+      if (!res.ok) throw new Error();
+      const { songs: found } = await res.json();
+      setFind(found.length ? { kind: "ok", q, found } : { kind: "none", q });
+    } catch {
+      setFind({ kind: "off", q });
+    }
   }
 
+  const more = find.q && <a href={`https://www.youtube.com/results?search_query=${encodeURIComponent(find.q)}`} target="_blank" rel="noreferrer">See “{find.q}” on YouTube</a>;
   return (
     <div className="music">
       <div>
         <h3>Pick a Song While You Browse</h3>
-        <p>My favourite is the soundtrack of M.S. Dhoni: The Untold Story.</p>
-        <div className="tabs" role="group" aria-label="Songs">
-          {songs.map(([name, id]) => (
-            <button type="button" key={id} aria-pressed={now?.title === name}
-              onClick={() => { setNow({ title: name, src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1` }); setNote(""); }}>{name}</button>
-          ))}
-        </div>
         <form onSubmit={submit}>
-          <label htmlFor="song">Play Your Own Song</label>
+          <label htmlFor="song">Which Song Do You Want?</label>
           <div className="pick">
-            <input id="song" required maxLength="300" placeholder="Song name, or a YouTube or Spotify link" value={text} onChange={(e) => setText(e.target.value)} />
-            <button className="btn">Play</button>
+            <input id="song" required maxLength="300" placeholder="Song name or link" value={text} onChange={(e) => setText(e.target.value)} />
+            <button className="btn hot" disabled={find.kind === "busy"}>{find.kind === "busy" ? "Finding" : "Find"}</button>
           </div>
         </form>
-        <p className="fine" role="status">{note || "Songs play through YouTube or Spotify."}</p>
+        <div className="found" aria-live="polite">
+          {find.kind === "ok" && (
+            <ul>{find.found.map((s) => (
+              <li key={s.id}><button type="button" aria-pressed={now?.id === s.id} onClick={() => setNow(youtube(s.id, s.title))}><strong>{s.title}</strong><span>{s.channel}</span></button></li>
+            ))}</ul>
+          )}
+          {find.kind === "none" && <p>No songs found. {more}</p>}
+          {find.kind === "off" && <p>{more}, copy the link, then paste it above to play it here.</p>}
+        </div>
+        <p className="quick">Quick Picks From M.S. Dhoni: The Untold Story</p>
+        <div className="tabs" role="group" aria-label="Quick Picks">
+          {songs.map(([name, id]) => (
+            <button type="button" key={id} aria-pressed={now?.id === id} onClick={() => setNow(youtube(id, name))}>{name}</button>
+          ))}
+        </div>
+        <p className="fine">Songs play through YouTube or Spotify.</p>
       </div>
       {now
         ? <iframe key={now.src} className={"player" + (now.short ? " short" : "")} src={now.src} title={`Music player: ${now.title}`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-        : <div className="player"><p>Nothing is playing yet.</p><button type="button" className="btn hot" onClick={() => setNow({ title: songs[0][0], src: `https://www.youtube-nocookie.com/embed/${songs[0][1]}?autoplay=1` })}>Play My Favourite</button></div>}
+        : <div className="player"><p>Your song plays here.</p></div>}
     </div>
   );
 }
