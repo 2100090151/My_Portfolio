@@ -9,10 +9,13 @@ import { tools, resources, prompts } from "../src/mcp-catalog.js";
 
 const allProjects = [
   ...[featured, ...projects].map(({ links: urls, ...p }) => ({ ...p, links: Object.fromEntries(urls) })),
-  ...studies.map(([name, result, url]) => ({
+  ...studies.map(({ name, text, method, accuracy, data: dataset, credit, url }) => ({
     name,
-    text: "University machine learning study." + (result ? ` ${result}.` : ""),
-    stack: ["Machine Learning"],
+    text: `University machine learning study. ${text}`,
+    stack: ["Machine Learning", method],
+    ...(accuracy && { accuracy: `${accuracy}%` }),
+    ...(dataset && { dataset }),
+    ...(credit && { credit }),
     links: { Code: url },
   })),
 ];

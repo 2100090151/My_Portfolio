@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { siteUrl } from "./content.js";
 import { tools } from "./mcp-catalog.js";
+import { callTool } from "./mcp-client.js";
 
 const ADDRESS = `${siteUrl}/mcp`;
 const SETUP = [
@@ -9,20 +10,6 @@ const SETUP = [
   ["Cursor", "Add this to your mcp.json file.", JSON.stringify({ mcpServers: { deepak: { url: ADDRESS } } }, null, 2)],
   ["VS Code", "Add this to .vscode/mcp.json.", JSON.stringify({ servers: { deepak: { type: "http", url: ADDRESS } } }, null, 2)],
 ];
-
-async function callTool(name, args) {
-  const res = await fetch("/mcp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const raw = await res.text();
-  const line = raw.split("\n").find((l) => l.startsWith("data:") && l.includes('"result"'));
-  const { result } = JSON.parse(line ? line.slice(5) : raw);
-  if (!result || result.isError) throw new Error("Tool failed");
-  return JSON.parse(result.content[0].text);
-}
 
 const NAMES = { github: "GitHub", linkedin: "LinkedIn", leetcode: "LeetCode" };
 const label = (k) => NAMES[k] ?? (/[A-Z ]/.test(k[0]) ? k : k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()));

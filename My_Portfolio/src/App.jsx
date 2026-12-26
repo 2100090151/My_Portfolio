@@ -6,10 +6,14 @@ import SkillMap from "./SkillMap.jsx";
 import AgentRun from "./AgentRun.jsx";
 import McpExplorer from "./McpExplorer.jsx";
 import Art from "./Art.jsx";
-import { links, job, featured, agentic, projects, studies, education, certifications, more } from "./content.js";
+import ThemeToggle from "./ThemeToggle.jsx";
+import Recruiters from "./Recruiters.jsx";
+import Studies from "./Studies.jsx";
+import Contact from "./Contact.jsx";
+import { links, job, featured, agentic, projects, education, certifications, more } from "./content.js";
 import { tools, resources, prompts } from "./mcp-catalog.js";
 
-const NAV = [["skills", "Skills"], ["agentic-ai", "Agentic AI"], ["mcp", "MCP"], ["projects", "Projects"], ["experience", "Experience"], ["contact", "Contact"]];
+const NAV = [["recruiters", "Recruiters"], ["skills", "Skills"], ["agentic-ai", "Agentic AI"], ["mcp", "MCP"], ["projects", "Projects"], ["experience", "Experience"]];
 const ROLES = ["Backend Software Engineer", "Agentic AI Developer", "Java and Python Developer", "MCP Server Builder"];
 
 const Out = ({ href, children, className }) => (
@@ -32,6 +36,7 @@ function useCurrentSection() {
 
 export default function App() {
   const here = useCurrentSection();
+  const [role, setRole] = useState(null); // job description carried from the matcher to the contact form
   return (
     <>
       <Sky />
@@ -41,6 +46,10 @@ export default function App() {
           <a className="brand" href="#top">Deepak Yelleti</a>
           <div className="menu">
             {NAV.map(([id, name]) => <a key={id} href={`#${id}`} aria-current={here === id ? "true" : undefined}>{name}</a>)}
+          </div>
+          <div className="tools">
+            <ThemeToggle />
+            <a className="btn hot small" href="#contact">Contact Me</a>
           </div>
         </nav>
       </header>
@@ -53,13 +62,15 @@ export default function App() {
               <Typed lines={ROLES} />
               <p className="lead">I build AI agents and backends that take over repetitive work. Currently at Oracle India.</p>
               <div className="row">
-                <Out className="btn hot" href={links.resume}>View Resume</Out>
-                <a className="btn" href="#agentic-ai">Watch My Agent Work</a>
+                <a className="btn hot" href="#contact">Contact Me</a>
+                <Out className="btn" href={links.resume}>View Resume</Out>
               </div>
             </div>
             <img className="desk" src={desk} width="1100" height="1106" alt="Cartoon of Deepak coding at his desk" />
           </div>
         </section>
+
+        <Recruiters onEmail={setRole} />
 
         <section className="pad" id="skills">
           <div className="wrap">
@@ -109,19 +120,12 @@ export default function App() {
                 </article>
               ))}
             </div>
-            <div className="split studies-box">
-              <div>
-                <h3 className="big">Machine Learning Studies</h3>
-                <p>University work, much of it leading a team of four. These are study models, not clinical tools.</p>
-              </div>
-              <ul className="studies">
-                {studies.map(([name, result, href]) => <li key={name}><Out href={href}>{name}</Out><span>{result}</span></li>)}
-              </ul>
-            </div>
           </div>
         </section>
 
-        <section className="pad" id="experience">
+        <Studies />
+
+        <section className="pad band" id="experience">
           <div className="wrap">
             <h2>Experience</h2>
             <div className="split role">
@@ -153,19 +157,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer id="contact">
-        <div className="wrap">
-          <h2>Let's Build Something</h2>
-          <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
-          <p className="links">
-            <Out href={links.linkedin}>LinkedIn</Out>
-            <Out href={links.github}>GitHub</Out>
-            <Out href={links.kaggle}>Kaggle</Out>
-            <Out href={links.leetcode}>LeetCode</Out>
-            <Out href={links.resume}>Resume</Out>
-          </p>
-        </div>
-      </footer>
+      <Contact role={role} />
     </>
   );
 }

@@ -112,13 +112,27 @@ export const projects = [
 ];
 
 export const studies = [
-  ["Heart Disease From ECG Data", "95.8% Accuracy", "https://www.kaggle.com/code/deepak992019/heart-disease-cnn"],
-  ["Lung Cancer Detection", "95.1% Accuracy", "https://www.kaggle.com/code/deepak992019/dl-lung-cancer"],
-  ["Plant Nutrient Deficiencies", "97% Accuracy", "https://www.kaggle.com/code/deepak992019/deep-learning-project"],
-  ["Breast Cancer Imaging", "", "https://www.kaggle.com/code/deepak992019/breast-cancer-cnn"],
-  ["Colon Cancer Detection", "", "https://www.kaggle.com/code/deepak992019/dl-colon-cancer"],
-  ["Lymphoma Detection", "", "https://www.kaggle.com/code/deepak992019/dl-lymphoma-cancer"],
-  ["Twitter Sentiment With TensorFlow", "", "https://github.com/2100090151/Sentiment-Insights"],
+  { name: "Heart Disease From ECG Images", question: "Can a Model Read an ECG?", accuracy: 95.8, art: "ecg",
+    text: "A convolutional network that looks for heart disease in ECG images.", method: "CNN", data: "Cardiovascular ECG Images",
+    credit: "Adapted from a public Kaggle notebook by Rewan Hisham Sultan.", url: "https://www.kaggle.com/code/deepak992019/heart-disease-cnn" },
+  { name: "Lung Cancer Detection", question: "Can It Spot Lung Cancer?", accuracy: 95.1, art: "lungs",
+    text: "A deep learning model trained to detect lung cancer in medical images.", method: "CNN", data: "Medical Images",
+    url: "https://www.kaggle.com/code/deepak992019/dl-lung-cancer" },
+  { name: "Plant Nutrient Deficiencies", question: "Can It Tell When a Plant Is Unwell?", accuracy: 97, art: "leaf",
+    text: "Three networks compared on leaf photos to find signs of poor plant health.", method: "CNN, VGG-16 and VGG-19", data: "New Plant Diseases Dataset",
+    url: "https://www.kaggle.com/code/deepak992019/deep-learning-project" },
+  { name: "Breast Cancer Imaging", text: "A CNN for breast cancer images.", method: "CNN", url: "https://www.kaggle.com/code/deepak992019/breast-cancer-cnn" },
+  { name: "Colon Cancer Detection", text: "Deep learning on medical images to detect colon cancer.", method: "Deep Learning", url: "https://www.kaggle.com/code/deepak992019/dl-colon-cancer" },
+  { name: "Lymphoma Detection", text: "Deep learning on medical images to detect lymphoma.", method: "Deep Learning", url: "https://www.kaggle.com/code/deepak992019/dl-lymphoma-cancer" },
+  { name: "Twitter Sentiment With TensorFlow", text: "Classic classifiers and neural networks compared on about 32,000 tweets.", method: "TF-IDF, CNN and TensorFlow", url: "https://github.com/2100090151/Sentiment-Insights" },
+];
+
+// The short version for recruiters.
+export const snapshot = [
+  ["3", "AI Agents Built"],
+  ["15+", "Recurring Tasks Automated"],
+  ["99.9%", "Uptime on Services I Supported"],
+  ["9.48", "CGPA out of 10"],
 ];
 
 export const skills = [
