@@ -241,6 +241,14 @@ textarea:read-only { background: var(--band); border-color: var(--band); }
 .hero-card li::before { content: ""; position: absolute; left: -11px; top: 0.35rem; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); border: 4px solid var(--card); }
 .hero-card li strong { display: block; font: 700 1.3rem/1.3 var(--display); }
 .belief { font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 var(--display); letter-spacing: -0.02em; color: var(--aqua); max-width: 24ch; margin-bottom: 0.7rem; }
+.quotes { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 1rem; }
+.quotes figure { margin: 0; background: var(--band); border-radius: 10px; padding: 1.4rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; }
+.quotes blockquote { margin: 0; font: 700 1.3rem/1.3 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.quotes figcaption { color: var(--mist); line-height: 1.4; }
+.quotes figure:first-child { background: var(--orange); color: var(--on); }
+.quotes figure:first-child blockquote { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.18; letter-spacing: -0.025em; }
+.quotes figure:first-child figcaption, .quotes figure:first-child a { color: inherit; }
+.quotes :focus-visible { outline-color: var(--text); }
 .profiles { margin-top: 4rem; }
 .profiles > h3 { font-size: 2.1rem; margin-bottom: 1.4rem; }
 .profile-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
@@ -375,7 +383,7 @@ textarea:read-only { background: var(--band); border-color: var(--band); }
   .projects article:first-child .about { order: 0; }
   .lab { grid-template-columns: 1fr; }
 
-  .pitch, .contact-grid, .hero-grid, .run-bottom, .explorer, .mcp-more, .split, .learn, .fun, .hero-card, .profile-pair, .agents { grid-template-columns: 1fr; }
+  .pitch, .contact-grid, .hero-grid, .run-bottom, .explorer, .mcp-more, .split, .learn, .fun, .hero-card, .quotes, .profile-pair, .agents { grid-template-columns: 1fr; }
   .hero-grid { min-height: 0; }
   .desk { max-width: 26rem; margin-inline: auto; }
   .graph-box { padding-top: 0; }

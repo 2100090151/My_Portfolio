@@ -33,6 +33,14 @@ export default function Beyond() {
               <p className="belief">{dhoni.belief}</p>
               <p>{dhoni.mine}</p>
             </div>
+            <div className="quotes">
+              {dhoni.quotes.map((q) => (
+                <figure key={q.text}>
+                  <blockquote>“{q.text}”</blockquote>
+                  <figcaption>{q.url ? <a href={q.url} target="_blank" rel="noreferrer">{q.by}</a> : q.by}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </div>

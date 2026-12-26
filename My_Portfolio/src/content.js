@@ -16,7 +16,7 @@ export const links = {
 };
 
 export const job = {
-  title: "Advanced Service Engineer 1",
+  title: "Advanced Services Engineer 1",
   company: "Oracle India, CSS Global SaaS & Apps",
   dates: "June 2026 to Present",
   note: "Promoted Within Nine Months",
@@ -213,7 +213,7 @@ export const cricketFan = [
 
 
 export const linkedinCard = {
-  headline: "Software Engineer: Python, Java, SQL | GenAI: RAG, LangGraph, AI Agents | FastAPI, Spring Boot, Docker | OCI and Azure Certified",
+  headline: "Advanced Services Engineer 1 at Oracle | Software Engineer: Python, Java, SQL | GenAI: RAG, LangGraph, AI Agents | FastAPI, Spring Boot, Docker | OCI and Azure Certified",
   banner: ["Backend and GenAI Engineer", "Building AI Agents That Are Safe to Ship"],
   place: "Bengaluru, Karnataka, India",
   network: "1,300+ Followers, 500+ Connections",
@@ -236,6 +236,11 @@ export const dhoni = {
     ["The Ticket Collector", "He worked as a railway ticket collector at Kharagpur and kept playing alongside the job."],
     ["Years of Hard Work", "He kept training until his chance came. Then he captained India to the 2007 T20 World Cup, the 2011 World Cup and the 2013 Champions Trophy."],
     ["Focus on the Process", "He cares about doing the small things right. He doesn't chase the result, and that keeps him calm under pressure."],
+  ],
+  quotes: [
+    { text: "I have always believed that process is more important than results.", by: "MS Dhoni, at his Dubai academy launch, reported by Scroll", url: "https://scroll.in/field/857578/scroll_in" },
+    { text: "If you don't really have a dream, you can't really push yourself; you don't really know what the target is.", by: "Widely credited to MS Dhoni" },
+    { text: "Face the failure, until the failure fails to face you.", by: "Widely credited to MS Dhoni" },
   ],
   belief: "Focus on the Process, and the Results Will Come",
   mine: "I try to work the same way. I understand the problem, build it carefully, test it, and make it a little better every day. When the process is right, the result takes care of itself.",
