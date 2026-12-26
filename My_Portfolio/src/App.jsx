@@ -9,11 +9,13 @@ import Art from "./Art.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 import Recruiters from "./Recruiters.jsx";
 import Studies from "./Studies.jsx";
+import Experience from "./Experience.jsx";
+import Beyond from "./Beyond.jsx";
 import Contact from "./Contact.jsx";
-import { links, job, featured, agentic, projects, education, certifications, more } from "./content.js";
+import { links, featured, agentic, projects } from "./content.js";
 import { tools, resources, prompts } from "./mcp-catalog.js";
 
-const NAV = [["recruiters", "Recruiters"], ["skills", "Skills"], ["experience", "Experience"], ["agentic-ai", "Agentic AI"], ["mcp", "MCP"], ["projects", "Projects"]];
+const NAV = [["recruiters", "Recruiters"], ["skills", "Skills"], ["experience", "Experience"], ["agentic-ai", "Agentic AI"], ["mcp", "MCP"], ["projects", "Projects"], ["beyond", "Beyond Code"]];
 const ROLES = ["Backend Software Engineer", "Agentic AI Developer", "Java and Python Developer", "MCP Server Builder"];
 
 const Out = ({ href, children, className }) => (
@@ -49,6 +51,7 @@ export default function App() {
           </div>
           <div className="tools">
             <ThemeToggle />
+            <Out className="btn small in-bar" href={links.linkedin}>LinkedIn</Out>
             <a className="btn hot small" href="#contact">Contact Me</a>
           </div>
         </nav>
@@ -63,6 +66,7 @@ export default function App() {
               <p className="lead">I build AI agents and backends that take over repetitive work. Currently at Oracle India.</p>
               <div className="row">
                 <a className="btn hot" href="#contact">Contact Me</a>
+                <Out className="btn" href={links.linkedin}>LinkedIn</Out>
                 <Out className="btn" href={links.resume}>View Resume</Out>
               </div>
             </div>
@@ -80,36 +84,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="pad band" id="experience">
-          <div className="wrap">
-            <h2>Experience</h2>
-            <div className="split role">
-              <div>
-                <h3>{job.title}</h3>
-                <p>{job.company}<br />{job.dates}</p>
-                <p className="promo">{job.note}</p>
-              </div>
-              <dl className="built">
-                {job.built.map(([n, t]) => <div key={n}><dt>{n}</dt><dd>{t}</dd></div>)}
-              </dl>
-            </div>
-            <div className="split role">
-              <div>
-                <h3>{job.earlier.title}</h3>
-                <p>Oracle India<br />{job.earlier.dates}</p>
-              </div>
-              <ul>{job.earlier.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            </div>
-            <div className="three">
-              <div>
-                <h3>Education</h3>
-                {education.map(([deg, where, note]) => <p key={deg}><strong>{deg}</strong><br />{where}<br />{note}</p>)}
-              </div>
-              <div><h3>Certifications</h3><ul>{certifications.map((c) => <li key={c}>{c}</li>)}</ul></div>
-              <div><h3>Leadership and Activities</h3><ul>{more.map((c) => <li key={c}>{c}</li>)}</ul></div>
-            </div>
-          </div>
-        </section>
+        <Experience />
 
         <section className="pad" id="agentic-ai">
           <div className="wrap">
@@ -155,6 +130,8 @@ export default function App() {
         </section>
 
         <Studies />
+
+        <Beyond />
       </main>
 
       <Contact role={role} />

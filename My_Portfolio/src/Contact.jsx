@@ -39,11 +39,12 @@ export default function Contact({ role }) {
           <p className="lead">Have a role, a project or a question? Send me a message.</p>
           <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
           <div className="row">
+            <a className="btn plain solid" href={links.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn</a>
             <button type="button" className="btn plain" onClick={copy}>Copy Email Address</button>
             <span role="status">{copied}</span>
           </div>
           <p className="links">
-            {[["LinkedIn", links.linkedin], ["GitHub", links.github], ["Resume", links.resume], ["Kaggle", links.kaggle], ["LeetCode", links.leetcode]].map(([n, h]) => (
+            {[["GitHub", links.github], ["Resume", links.resume], ["Kaggle", links.kaggle], ["LeetCode", links.leetcode], ["Instagram", links.instagram]].map(([n, h]) => (
               <a key={n} href={h} target="_blank" rel="noreferrer">{n}</a>
             ))}
           </p>

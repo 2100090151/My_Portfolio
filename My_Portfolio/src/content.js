@@ -11,6 +11,7 @@ export const links = {
   github: "https://github.com/2100090151",
   linkedin: "https://www.linkedin.com/in/durga-sai-deepak-yelleti-87441b289/",
   kaggle: "https://www.kaggle.com/deepak992019",
+  instagram: "https://www.instagram.com/im_deepak_2003/",
   leetcode: "https://leetcode.com/u/2100090151_Deepak/",
 };
 
@@ -18,7 +19,7 @@ export const job = {
   title: "Advanced Service Engineer 1",
   company: "Oracle India, CSS Global SaaS & Apps",
   dates: "June 2026 to Present",
-  note: "Promoted within nine months of joining.",
+  note: "Promoted Within Nine Months",
   built: [
     ["Operations Platform", "Co-developed an internal platform in a two-person team. I own its Python backend."],
     ["AI Assistant", "Answers engineers' questions from internal documents, using RAG and LangGraph."],
@@ -29,10 +30,10 @@ export const job = {
     title: "Associate Engineer",
     dates: "September 2025 to June 2026",
     points: [
-      "Automated more than 15 recurring tasks with Python and Shell",
-      "Kept customer-facing database services at 99.9% uptime",
-      "Resolved production incidents and wrote the runbooks for fixing them",
+      ["15+", "Recurring Tasks Automated With Python and Shell"],
+      ["99.9%", "Uptime on Customer-Facing Database Services"],
     ],
+    text: "I also resolved production incidents and wrote the runbooks for fixing them.",
   },
 };
 
@@ -188,16 +189,27 @@ export const education = [
 ];
 
 export const certifications = [
-  "Oracle Cloud Infrastructure (OCI) Architect Associate",
-  "TensorFlow Developer",
-  "Microsoft Azure Fundamentals (AZ-900)",
-  "Microsoft Azure AI Fundamentals (AI-900)",
+  ["OCI", "Oracle Cloud Infrastructure Architect Associate", "Oracle"],
+  ["TF", "TensorFlow Developer", "TensorFlow"],
+  ["AZ-900", "Azure Fundamentals", "Microsoft"],
+  ["AI-900", "Azure AI Fundamentals", "Microsoft"],
 ];
 
 export const more = [
-  "President, EFIT (CSIT Student Body), KL University",
-  "Sergeant at Arms, The Rotaract Club of KL University",
-  "Chief Core Member, College Fests Samarthya, Samyak and Surabhi",
-  "Participant, JPMorgan Chase Code for Good 2023",
-  "Paper Presented at the 6th ICMPET Conference, 2024",
+  ["President", "EFIT, the CSIT Student Body at KL University"],
+  ["Sergeant at Arms", "The Rotaract Club of KL University"],
+  ["Chief Core Member", "College Fests Samarthya, Samyak and Surabhi"],
+  ["Hackathon Participant", "JPMorgan Chase Code for Good, 2023"],
+  ["Conference Presenter", "Paper at the 6th ICMPET Conference, 2024"],
+];
+
+export const interests = ["Vlogging", "Cricket and Sports", "Dance", "Music", "Video Games"];
+
+// Official uploads by T-Series, played through YouTube's own player.
+export const songs = [
+  ["Full Album", "kJy2M3bD4Dw"],
+  ["Jab Tak", "K-Ts-NFR62o"],
+  ["Kaun Tujhe", "atVof3pjT-I"],
+  ["Phir Kabhi", "qVHaXD7zHDQ"],
+  ["Telugu Album", "mkk-DZ3NsqU"],
 ];
