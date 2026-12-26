@@ -231,11 +231,12 @@ export const githubCard = {
 };
 
 export const dhoni = {
-  intro: "He was a railway ticket collector before he became captain of India. He went on to win the 2007 T20 World Cup, the 2011 World Cup and the 2013 Champions Trophy. This is what he teaches me.",
-  lessons: [
-    ["Stay Calm", "The tighter the match, the calmer he gets. I try to work the same way when something breaks in production."],
-    ["Finish the Job", "He stays till the end and gets the team home. I like to take my work from the first idea all the way to a live app."],
-    ["Put the Team First", "He backs his players and lets them take the credit. Good software is built by a team too."],
-    ["Dream Beyond Your Start", "He came from a small city and reached the very top. It reminds me that where you begin doesn't decide how far you go."],
+  steps: [
+    ["Love for the Game", "Long before the trophies, he simply loved playing cricket."],
+    ["The Ticket Collector", "He worked as a railway ticket collector at Kharagpur and kept playing alongside the job."],
+    ["Years of Hard Work", "He kept training until his chance came. Then he captained India to the 2007 T20 World Cup, the 2011 World Cup and the 2013 Champions Trophy."],
+    ["Focus on the Process", "He cares about doing the small things right. He doesn't chase the result, and that keeps him calm under pressure."],
   ],
+  belief: "Focus on the Process, and the Results Will Come",
+  mine: "I try to work the same way. I understand the problem, build it carefully, test it, and make it a little better every day. When the process is right, the result takes care of itself.",
 };

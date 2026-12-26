@@ -1,16 +1,10 @@
-import { useState } from "react";
+import { flipTheme, useTheme } from "./theme.js";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
-  const next = theme === "dark" ? "light" : "dark";
-  const flip = () => {
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
-    try { localStorage.setItem("theme", next); } catch { /* private mode: the choice lasts for this visit */ }
-  };
+  const next = useTheme() === "dark" ? "light" : "dark";
   const name = next === "light" ? "Switch to Light Mode" : "Switch to Dark Mode";
   return (
-    <button type="button" className="theme" onClick={flip} aria-label={name} title={name}>
+    <button type="button" className="theme" onClick={(e) => flipTheme(e.currentTarget)} aria-label={name} title={name}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {next === "light"
           ? <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import desk from "./desk.webp";
+import Desk from "./Desk.jsx";
+import Finder from "./Finder.jsx";
+import HashRing from "./HashRing.jsx";
 import Sky from "./Sky.jsx";
 import Typed from "./Typed.jsx";
 import SkillKeys from "./SkillKeys.jsx";
@@ -50,6 +52,7 @@ export default function App() {
             {NAV.map(([id, name]) => <a key={id} href={`#${id}`} aria-current={here === id ? "true" : undefined}>{name}</a>)}
           </div>
           <div className="tools">
+            <Finder sections={NAV} />
             <ThemeToggle />
             <Out className="btn small in-bar" href={links.linkedin}>LinkedIn</Out>
             <a className="btn hot small" href="#contact">Contact Me</a>
@@ -70,7 +73,7 @@ export default function App() {
                 <Out className="btn" href={links.resume}>View Resume</Out>
               </div>
             </div>
-            <img className="desk" src={desk} width="1100" height="1106" alt="Cartoon of Deepak coding at his desk" />
+            <Desk />
           </div>
         </section>
 
@@ -115,14 +118,17 @@ export default function App() {
         <section className="pad" id="projects">
           <div className="wrap">
             <h2>Projects</h2>
+            <p className="lead">The first one is live. Add a server and see consistent hashing work.</p>
             <div className="projects">
               {projects.filter((p) => p.name !== "Portfolio MCP Server").map((p) => (
                 <article key={p.name}>
-                  <div className="art"><Art name={p.name} /></div>
+                  {p.name.startsWith("Distributed") ? <HashRing /> : <div className="art"><Art name={p.name} /></div>}
+                  <div className="about">
                   <h3>{p.name}</h3>
                   <p>{p.text}</p>
                   <p className="stack">{p.stack.join(", ")}</p>
                   <p className="links">{p.links.map(([t, h]) => <Out key={h} href={h}>{t}</Out>)}</p>
+                  </div>
                 </article>
               ))}
             </div>

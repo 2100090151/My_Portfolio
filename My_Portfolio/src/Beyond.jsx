@@ -1,5 +1,6 @@
 import { interests, cricketFan, dhoni, links } from "./content.js";
 import Icon from "./Icon.jsx";
+import Journey from "./Journey.jsx";
 import Cricket from "./Cricket.jsx";
 
 export default function Beyond() {
@@ -25,11 +26,12 @@ export default function Beyond() {
           </div>
           </div>
           <div className="hero-card">
-            <div className="seven" aria-hidden="true">7</div>
+            <Journey />
             <div>
               <h3>Why MS Dhoni Inspires Me</h3>
-              <p>{dhoni.intro}</p>
-              <dl>{dhoni.lessons.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+              <ol>{dhoni.steps.map(([t, d]) => <li key={t}><strong>{t}</strong>{d}</li>)}</ol>
+              <p className="belief">{dhoni.belief}</p>
+              <p>{dhoni.mine}</p>
             </div>
           </div>
         </div>

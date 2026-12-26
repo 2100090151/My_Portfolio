@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { skills, evidence, projects, featured } from "./content.js";
 
 const LINKS = [featured, ...projects].filter((p) => p.links.length).map((p) => [p.name, p.links[0][1]]);
@@ -7,6 +7,11 @@ const linkFor = (text) => LINKS.find(([name]) => text.includes(name))?.[1];
 // A keyboard of skills: one row per area, with the area as the wide key on the left.
 export default function SkillKeys() {
   const [picked, setPicked] = useState({ area: "Agentic AI", skill: "LangGraph" });
+  useEffect(() => {
+    const show = (e) => setPicked(e.detail);
+    addEventListener("show-skill", show);
+    return () => removeEventListener("show-skill", show);
+  }, []);
   const { area, skill } = picked;
   const list = skills.find(([a]) => a === area)[1];
   const proof = evidence[skill];
