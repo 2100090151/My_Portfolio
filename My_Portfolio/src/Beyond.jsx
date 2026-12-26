@@ -1,4 +1,4 @@
-import { interests, cricketFan, links } from "./content.js";
+import { interests, cricketFan, dhoni, links } from "./content.js";
 import Icon from "./Icon.jsx";
 import Cricket from "./Cricket.jsx";
 
@@ -23,6 +23,14 @@ export default function Beyond() {
             </div>
             <a className="btn" href={links.instagram} target="_blank" rel="noreferrer">Open Instagram</a>
           </div>
+          </div>
+          <div className="hero-card">
+            <div className="seven" aria-hidden="true">7</div>
+            <div>
+              <h3>Why MS Dhoni Inspires Me</h3>
+              <p>{dhoni.intro}</p>
+              <dl>{dhoni.lessons.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+            </div>
           </div>
         </div>
       </div>

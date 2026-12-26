@@ -211,3 +211,31 @@ export const cricketFan = [
   ["IPL Team", "Chennai Super Kings"],
 ];
 
+
+export const linkedinCard = {
+  headline: "Software Engineer: Python, Java, SQL | GenAI: RAG, LangGraph, AI Agents | FastAPI, Spring Boot, Docker | OCI and Azure Certified",
+  banner: ["Backend and GenAI Engineer", "Building AI Agents That Are Safe to Ship"],
+  place: "Bengaluru, Karnataka, India",
+  network: "1,300+ Followers, 500+ Connections",
+};
+
+export const githubCard = {
+  user: "2100090151",
+  about: "Java and Python projects, system design notes, and AI and machine learning work.",
+  repos: [
+    ["System_Design", "Java", "System design notes with working samples"],
+    ["DSA-Python-Java", "Java", "Data structures and algorithms practice"],
+    ["Neural-Insights", "Python", "Chatbot with BERT and Gemini"],
+    ["My_Portfolio", "JavaScript", "This site and its MCP server"],
+  ],
+};
+
+export const dhoni = {
+  intro: "He was a railway ticket collector before he became captain of India. He went on to win the 2007 T20 World Cup, the 2011 World Cup and the 2013 Champions Trophy. This is what he teaches me.",
+  lessons: [
+    ["Stay Calm", "The tighter the match, the calmer he gets. I try to work the same way when something breaks in production."],
+    ["Finish the Job", "He stays till the end and gets the team home. I like to take my work from the first idea all the way to a live app."],
+    ["Put the Team First", "He backs his players and lets them take the credit. Good software is built by a team too."],
+    ["Dream Beyond Your Start", "He came from a small city and reached the very top. It reminds me that where you begin doesn't decide how far you go."],
+  ],
+};

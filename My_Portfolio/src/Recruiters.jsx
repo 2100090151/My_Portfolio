@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { links, job, featured, education, snapshot } from "./content.js";
+import Profiles from "./Profiles.jsx";
 import { callTool } from "./mcp-client.js";
 
 const SAMPLE = "Backend engineer with Java, Spring Boot and Python. You will build REST APIs, work with PostgreSQL and Docker, and help add AI agents with LangGraph or RAG.";
@@ -58,6 +59,7 @@ export default function Recruiters({ onEmail }) {
             </div>
           </form>
         </div>
+        <Profiles />
       </div>
     </section>
   );
