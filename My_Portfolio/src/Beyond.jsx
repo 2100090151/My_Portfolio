@@ -1,5 +1,6 @@
 import { interests, cricketFan, dhoni, links } from "./content.js";
 import Icon from "./Icon.jsx";
+import WinningSix from "./WinningSix.jsx";
 import Journey from "./Journey.jsx";
 import Cricket from "./Cricket.jsx";
 
@@ -33,6 +34,7 @@ export default function Beyond() {
               <p className="belief">{dhoni.belief}</p>
               <p>{dhoni.mine}</p>
             </div>
+            <WinningSix />
             <div className="quotes">
               {dhoni.quotes.map((q) => (
                 <figure key={q.text}>
