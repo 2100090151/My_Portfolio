@@ -6,6 +6,7 @@ import SkillKeys from "./SkillKeys.jsx";
 import AgentRun from "./AgentRun.jsx";
 import McpExplorer from "./McpExplorer.jsx";
 import Art from "./Art.jsx";
+import MusicToggle from "./MusicToggle.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 import Recruiters from "./Recruiters.jsx";
 import Studies from "./Studies.jsx";
@@ -50,6 +51,7 @@ export default function App() {
             {NAV.map(([id, name]) => <a key={id} href={`#${id}`} aria-current={here === id ? "true" : undefined}>{name}</a>)}
           </div>
           <div className="tools">
+            <MusicToggle />
             <ThemeToggle />
             <Out className="btn small in-bar" href={links.linkedin}>LinkedIn</Out>
             <a className="btn hot small" href="#contact">Contact Me</a>

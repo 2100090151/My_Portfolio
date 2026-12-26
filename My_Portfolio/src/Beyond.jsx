@@ -1,9 +1,10 @@
 import { interests, cricketFan, links } from "./content.js";
 import Icon from "./Icon.jsx";
 import Cricket from "./Cricket.jsx";
-import Music from "./Music.jsx";
+import { useMusic } from "./music.js";
 
 export default function Beyond() {
+  const [playing, toggle] = useMusic();
   return (
     <section className="pad" id="beyond">
       <div className="wrap">
@@ -25,7 +26,11 @@ export default function Beyond() {
             <a className="btn" href={links.instagram} target="_blank" rel="noreferrer">Open Instagram</a>
           </div>
           </div>
-          <Music />
+          <div className="tune">
+            <Icon name="Music" />
+            <div><h3>Music While You Read</h3><p>A calm instrumental made for this site.</p></div>
+            <button type="button" className="btn hot" onClick={toggle}>{playing ? "Pause Music" : "Play Music"}</button>
+          </div>
         </div>
       </div>
     </section>

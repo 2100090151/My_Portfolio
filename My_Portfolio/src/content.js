@@ -211,11 +211,3 @@ export const cricketFan = [
   ["IPL Team", "Chennai Super Kings"],
 ];
 
-// Official uploads by T-Series, played through YouTube's own player.
-export const songs = [
-  ["Full Album", "kJy2M3bD4Dw"],
-  ["Jab Tak", "K-Ts-NFR62o"],
-  ["Kaun Tujhe", "atVof3pjT-I"],
-  ["Phir Kabhi", "qVHaXD7zHDQ"],
-  ["Telugu Album", "mkk-DZ3NsqU"],
-];
