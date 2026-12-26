@@ -1,0 +1,183 @@
+// Everything the site says lives here. Edit this file to update the portfolio.
+
+export const siteUrl = "https://my-portfolio-2100090151s-projects.vercel.app";
+
+export const intro =
+  "Backend software engineer at Oracle India. Builds agentic AI systems with LangGraph, RAG and MCP, and REST APIs and services in Java (Spring Boot) and Python (FastAPI, Django).";
+
+export const links = {
+  email: "deepakyelleti2003@gmail.com",
+  resume: "/Deepak_Yelleti_Resume.pdf",
+  github: "https://github.com/2100090151",
+  linkedin: "https://www.linkedin.com/in/durga-sai-deepak-yelleti-87441b289/",
+  kaggle: "https://www.kaggle.com/deepak992019",
+  leetcode: "https://leetcode.com/u/2100090151_Deepak/",
+};
+
+export const job = {
+  title: "Advanced Service Engineer 1",
+  company: "Oracle India, CSS Global SaaS & Apps",
+  dates: "June 2026 to Present",
+  note: "Promoted within nine months of joining.",
+  built: [
+    ["Operations Platform", "Co-developed an internal platform in a two-person team. I own its Python backend."],
+    ["AI Assistant", "Answers engineers' questions from internal documents, using RAG and LangGraph."],
+    ["Slack Assistant", "Answers questions right inside team channels, with Python, GPT and the Slack API."],
+    ["Automatic Health Checks", "Spot problems and send email alerts, replacing checks done by hand."],
+  ],
+  earlier: {
+    title: "Associate Engineer",
+    dates: "September 2025 to June 2026",
+    points: [
+      "Automated more than 15 recurring tasks with Python and Shell",
+      "Kept customer-facing database services at 99.9% uptime",
+      "Resolved production incidents and wrote the runbooks for fixing them",
+    ],
+  },
+};
+
+export const featured = {
+  name: "ReplyDesk",
+  dates: "December 2026",
+  text: "An AI email agent that reads new Gmail messages, finds the facts in your own documents and drafts a reply. Nothing is sent until you approve it.",
+  stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "React", "TypeScript", "Docker"],
+  links: [["Open ReplyDesk", "https://replydesk-e1xd.onrender.com/"]],
+};
+
+export const agentic = {
+  summary:
+    "I build agents that look things up, check their own work and know when to stop. Three of them are in use or deployed today.",
+  agents: [
+    ["Engineering Assistant", "Oracle", "Answers engineers' questions from internal documents and runbooks, using RAG and LangGraph."],
+    ["ReplyDesk", "Personal Project", "Reads Gmail, drafts replies from the user's documents and waits for approval before sending."],
+    ["Slack Assistant", "Oracle", "Answers engineers' questions inside team channels with Python, GPT and the Slack API."],
+  ],
+  // The ReplyDesk graph, in order. The page animates it and the MCP server explains it.
+  workflow: [
+    ["Sort", "Decides whether the email needs a reply."],
+    ["Retrieve", "Searches the user's own documents."],
+    ["Grade", "Judges whether the passages answer the question. Weak results go back for another search, up to 3 times."],
+    ["Draft", "Writes a reply from the passages that passed."],
+    ["Fact-Check", "Compares the draft with its sources."],
+    ["Approve", "Pauses until a person edits or approves the draft."],
+  ],
+  practices: [
+    ["Grounded Answers", "Replies come from retrieved documents, not from the model's memory."],
+    ["Limited Retries", "A weak search is retried up to three times, so the agent can't loop forever."],
+    ["Human Approval", "The agent drafts. A person decides what gets sent."],
+    ["State That Survives", "Paused drafts are saved in PostgreSQL and resume after a server restart."],
+    ["Secure Access", "Google OAuth 2.0 with PKCE, and encrypted tokens."],
+    ["Automated Tests", "16 backend tests cover ReplyDesk."],
+  ],
+};
+
+export const projects = [
+  {
+    name: "Distributed Systems Reference Implementation",
+    dates: "Ongoing",
+    text: "Small working modules in Java and Python, with notes: sharding, consistent hashing, quorum replication, CQRS, sagas, circuit breakers, rate limiting and more.",
+    stack: ["Java", "Python"],
+    links: [
+      ["Code on GitHub", "https://github.com/2100090151/System_Design"],
+      ["DSA Practice Repo", "https://github.com/2100090151/DSA-Python-Java"],
+    ],
+  },
+  {
+    name: "Neural Insights",
+    dates: "October 2025 to Present",
+    text: "A chatbot that classifies text and answers in context. A BERT model handles classification at 92% accuracy, Gemini writes the responses, and Flask serves it from a container.",
+    stack: ["Python", "BERT", "Gemini", "Flask", "Docker"],
+    links: [["Code on GitHub", "https://github.com/2100090151/Neural-Insights"]],
+  },
+  {
+    name: "Portfolio MCP Server",
+    text: "This site is also a Model Context Protocol server. AI assistants connect to it to explore my experience, projects, skills and agentic AI work through read-only tools, resources and prompts.",
+    stack: ["MCP", "Node.js", "Vercel Functions"],
+    links: [["Code on GitHub", "https://github.com/2100090151/My_Portfolio"]],
+  },
+  {
+    name: "Pet Park",
+    dates: "July to December 2023",
+    text: "A Java full-stack store for pet accessories. I led a team of four, designed the REST backend on a relational database, and ran code reviews and API testing.",
+    stack: ["Java", "REST APIs", "SQL"],
+    links: [["Code on GitHub", "https://github.com/2100090151/Pet_Park_JFSD"]],
+  },
+  {
+    name: "My Home",
+    dates: "December 2022 to May 2023",
+    text: "A property listing and management site. I built the Django backend, the authentication and the database schema.",
+    stack: ["Python", "Django", "PostgreSQL", "SQLite"],
+    links: [["Code on GitHub", "https://github.com/2100090151/MY-Home"]],
+  },
+];
+
+export const studies = [
+  ["Heart Disease From ECG Data", "95.8% Accuracy", "https://www.kaggle.com/code/deepak992019/heart-disease-cnn"],
+  ["Lung Cancer Detection", "95.1% Accuracy", "https://www.kaggle.com/code/deepak992019/dl-lung-cancer"],
+  ["Plant Nutrient Deficiencies", "97% Accuracy", "https://www.kaggle.com/code/deepak992019/deep-learning-project"],
+  ["Breast Cancer Imaging", "", "https://www.kaggle.com/code/deepak992019/breast-cancer-cnn"],
+  ["Colon Cancer Detection", "", "https://www.kaggle.com/code/deepak992019/dl-colon-cancer"],
+  ["Lymphoma Detection", "", "https://www.kaggle.com/code/deepak992019/dl-lymphoma-cancer"],
+  ["Twitter Sentiment With TensorFlow", "", "https://github.com/2100090151/Sentiment-Insights"],
+];
+
+export const skills = [
+  ["Languages", ["Java", "Python", "SQL", "Shell", "C"]],
+  ["Agentic AI", ["LangGraph", "RAG", "MCP", "AI Agents", "GPT", "Gemini API", "BERT", "spaCy"]],
+  ["Backend", ["Spring Boot", "FastAPI", "Django", "REST API Design", "Microservices", "Unit Testing"]],
+  ["Databases", ["Oracle Database", "PostgreSQL", "MySQL", "Schema Design", "Indexing", "Query Optimization", "Performance Tuning"]],
+  ["Distributed Systems", ["Sharding", "Consistent Hashing", "Replication", "CQRS", "Saga", "Rate Limiting", "Circuit Breakers"]],
+  ["Tools", ["Git", "GitHub Actions", "CI/CD", "Docker", "Linux", "Oracle APEX", "Slack API"]],
+  ["Frontend", ["React", "TypeScript"]],
+];
+
+// Where each skill was used. The MCP server uses this to back up its answers.
+export const evidence = {
+  Python: ["Python backend of an internal operations platform at Oracle", "ReplyDesk backend", "Automated 15+ recurring tasks at Oracle"],
+  Java: ["Distributed Systems Reference Implementation", "Pet Park backend"],
+  LangGraph: ["Engineering assistant at Oracle", "ReplyDesk agent workflow"],
+  RAG: ["Engineering assistant at Oracle, over internal documents", "ReplyDesk document search with graded passages"],
+  MCP: ["This portfolio's own MCP server"],
+  "AI Agents": ["Engineering assistant at Oracle", "ReplyDesk", "Slack assistant at Oracle"],
+  GPT: ["Slack assistant at Oracle"],
+  "Gemini API": ["Neural Insights"],
+  BERT: ["Neural Insights text classifier, 92% accuracy"],
+  FastAPI: ["ReplyDesk"],
+  Django: ["My Home property site"],
+  PostgreSQL: ["ReplyDesk agent state", "My Home"],
+  "Oracle Database": ["Kept customer-facing services at 99.9% uptime", "Performance tuning, patching, backup and recovery"],
+  "Oracle APEX": ["Dashboards for an internal operations platform at Oracle"],
+  "Slack API": ["Slack assistant at Oracle"],
+  Docker: ["ReplyDesk", "Neural Insights"],
+  React: ["ReplyDesk", "This portfolio"],
+  TypeScript: ["ReplyDesk"],
+  Shell: ["Automated 15+ recurring tasks at Oracle"],
+  "REST API Design": ["Pet Park", "ReplyDesk"],
+  "Unit Testing": ["16 automated backend tests in ReplyDesk"],
+  "Consistent Hashing": ["Distributed Systems Reference Implementation"],
+  Sharding: ["Distributed Systems Reference Implementation"],
+  Replication: ["Distributed Systems Reference Implementation"],
+  CQRS: ["Distributed Systems Reference Implementation"],
+  Saga: ["Distributed Systems Reference Implementation"],
+  "Rate Limiting": ["Distributed Systems Reference Implementation"],
+  "Circuit Breakers": ["Distributed Systems Reference Implementation"],
+};
+
+export const education = [
+  ["B.Tech, Computer Science and Information Technology", "KL University, 2021 to 2025", "CGPA 9.48/10. Specialised in AI and Intelligent Process Automation."],
+];
+
+export const certifications = [
+  "Oracle Cloud Infrastructure (OCI) Architect Associate",
+  "TensorFlow Developer",
+  "Microsoft Azure Fundamentals (AZ-900)",
+  "Microsoft Azure AI Fundamentals (AI-900)",
+];
+
+export const more = [
+  "President, EFIT (CSIT Student Body), KL University",
+  "Sergeant at Arms, The Rotaract Club of KL University",
+  "Chief Core Member, College Fests Samarthya, Samyak and Surabhi",
+  "Participant, JPMorgan Chase Code for Good 2023",
+  "Paper Presented at the 6th ICMPET Conference, 2024",
+];

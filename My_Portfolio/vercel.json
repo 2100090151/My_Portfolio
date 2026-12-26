@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
+  "redirects": [
+    { "source": "/about", "destination": "/#background", "permanent": false },
+    { "source": "/project", "destination": "/#projects", "permanent": false },
+    { "source": "/resume", "destination": "/Deepak_Yelleti_Resume.pdf", "permanent": false }
+  ]
+}
