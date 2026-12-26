@@ -1,5 +1,6 @@
 import { interests, cricketFan, dhoni, links } from "./content.js";
 import Icon from "./Icon.jsx";
+import Jerseys from "./Jerseys.jsx";
 import WinningSix from "./WinningSix.jsx";
 import Journey from "./Journey.jsx";
 import Cricket from "./Cricket.jsx";
@@ -12,12 +13,8 @@ export default function Beyond() {
         <p className="lead">I'm also a vlogger, a dancer, a gamer and a big MS Dhoni and CSK fan.</p>
         <ul className="likes">{interests.map((n) => <li key={n}><Icon name={n} />{n}</li>)}</ul>
         <div className="fun">
-          <Cricket />
           <div className="side-cards">
-          <div className="fan">
-            <h3>My Cricket Side</h3>
-            <dl>{cricketFan.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          </div>
+            <Cricket />
           <div className="vlog">
             <div>
               <h3>I Make Vlogs</h3>
@@ -25,6 +22,11 @@ export default function Beyond() {
             </div>
             <a className="btn" href={links.instagram} target="_blank" rel="noreferrer">Open Instagram</a>
           </div>
+          </div>
+          <div className="fan">
+            <h3>My Cricket Side</h3>
+            <dl>{cricketFan.slice(0, 1).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <Jerseys />
           </div>
           <div className="hero-card">
             <Journey />
