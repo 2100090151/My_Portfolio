@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import desk from "./desk.webp";
 import Sky from "./Sky.jsx";
 import Typed from "./Typed.jsx";
-import SkillMap from "./SkillMap.jsx";
+import SkillKeys from "./SkillKeys.jsx";
 import AgentRun from "./AgentRun.jsx";
 import McpExplorer from "./McpExplorer.jsx";
 import Art from "./Art.jsx";
@@ -13,7 +13,7 @@ import Contact from "./Contact.jsx";
 import { links, job, featured, agentic, projects, education, certifications, more } from "./content.js";
 import { tools, resources, prompts } from "./mcp-catalog.js";
 
-const NAV = [["recruiters", "Recruiters"], ["skills", "Skills"], ["agentic-ai", "Agentic AI"], ["mcp", "MCP"], ["projects", "Projects"], ["experience", "Experience"]];
+const NAV = [["recruiters", "Recruiters"], ["skills", "Skills"], ["experience", "Experience"], ["agentic-ai", "Agentic AI"], ["mcp", "MCP"], ["projects", "Projects"]];
 const ROLES = ["Backend Software Engineer", "Agentic AI Developer", "Java and Python Developer", "MCP Server Builder"];
 
 const Out = ({ href, children, className }) => (
@@ -75,55 +75,10 @@ export default function App() {
         <section className="pad" id="skills">
           <div className="wrap">
             <h2>Explore My Skills</h2>
-            <p className="lead">Pick any star to see where I've used that skill.</p>
-            <SkillMap />
+            <p className="lead">Press any key to see where I've used that skill.</p>
+            <SkillKeys />
           </div>
         </section>
-
-        <section className="pad band" id="agentic-ai">
-          <div className="wrap">
-            <h2>Agentic AI You Can Watch</h2>
-            <p className="lead">{featured.name} is {featured.text.replace("An AI", "my AI")} Run it and follow every step.</p>
-            <AgentRun />
-            <div className="row under">
-              <Out className="btn" href={featured.links[0][1]}>{featured.links[0][0]}</Out>
-              <span>{featured.stack.join(", ")}</span>
-            </div>
-            <ul className="agents">
-              {agentic.agents.filter(([n]) => n !== featured.name).map(([n, where, t]) => <li key={n}><h3>{n} at {where}</h3><p>{t}</p></li>)}
-            </ul>
-          </div>
-        </section>
-
-        <section className="pad" id="mcp">
-          <div className="wrap">
-            <h2>Let Your AI Interview My Portfolio</h2>
-            <p className="lead">
-              This site is a live MCP server with {tools.length} tools, {resources.length} resources and {prompts.length} prompts.
-              Try a tool here, or connect Claude, Cursor or VS Code.
-            </p>
-            <McpExplorer />
-          </div>
-        </section>
-
-        <section className="pad band" id="projects">
-          <div className="wrap">
-            <h2>Projects</h2>
-            <div className="projects">
-              {projects.filter((p) => p.name !== "Portfolio MCP Server").map((p) => (
-                <article key={p.name}>
-                  <div className="art"><Art name={p.name} /></div>
-                  <h3>{p.name}</h3>
-                  <p>{p.text}</p>
-                  <p className="stack">{p.stack.join(", ")}</p>
-                  <p className="links">{p.links.map(([t, h]) => <Out key={h} href={h}>{t}</Out>)}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <Studies />
 
         <section className="pad band" id="experience">
           <div className="wrap">
@@ -155,6 +110,51 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <section className="pad" id="agentic-ai">
+          <div className="wrap">
+            <h2>Agentic AI You Can Watch</h2>
+            <p className="lead">{featured.name} is {featured.text.replace("An AI", "my AI")} Run it and follow every step.</p>
+            <AgentRun />
+            <div className="row under">
+              <Out className="btn" href={featured.links[0][1]}>{featured.links[0][0]}</Out>
+              <span>{featured.stack.join(", ")}</span>
+            </div>
+            <ul className="agents">
+              {agentic.agents.filter(([n]) => n !== featured.name).map(([n, where, t]) => <li key={n}><h3>{n} at {where}</h3><p>{t}</p></li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section className="pad band" id="mcp">
+          <div className="wrap">
+            <h2>Let Your AI Interview My Portfolio</h2>
+            <p className="lead">
+              This site is a live MCP server with {tools.length} tools, {resources.length} resources and {prompts.length} prompts.
+              Try a tool here, or connect Claude, Cursor or VS Code.
+            </p>
+            <McpExplorer />
+          </div>
+        </section>
+
+        <section className="pad" id="projects">
+          <div className="wrap">
+            <h2>Projects</h2>
+            <div className="projects">
+              {projects.filter((p) => p.name !== "Portfolio MCP Server").map((p) => (
+                <article key={p.name}>
+                  <div className="art"><Art name={p.name} /></div>
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                  <p className="stack">{p.stack.join(", ")}</p>
+                  <p className="links">{p.links.map(([t, h]) => <Out key={h} href={h}>{t}</Out>)}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Studies />
       </main>
 
       <Contact role={role} />

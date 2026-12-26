@@ -10,7 +10,7 @@ const LENGTH = 2 * Math.PI * 84;
 export default function Studies() {
   const main = studies.filter((s) => s.accuracy);
   return (
-    <section className="pad" id="studies">
+    <section className="pad band" id="studies">
       <div className="wrap">
         <h2>Machine Learning Studies</h2>
         <p className="lead">
